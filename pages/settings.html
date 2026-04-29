@@ -1,0 +1,70 @@
+<div id="page-settings" class="page">
+  <div class="settings-layout">
+
+    <div class="settings-nav">
+      <div class="sn-section">Настройки</div>
+      <div class="sn-item on" data-stab="st-appearance"><span style="width:20px;text-align:center">🎨</span> Оформление</div>
+      <div class="sn-item"    data-stab="st-profile">   <span style="width:20px;text-align:center">👤</span> Профиль</div>
+      <div class="sn-item"><span style="width:20px;text-align:center">🔔</span> Уведомления</div>
+      <div class="sn-item"><span style="width:20px;text-align:center">🔒</span> Приватность</div>
+      <div class="sn-section">Учёба</div>
+      <div class="sn-item"><span style="width:20px;text-align:center">🎓</span> Мои вузы</div>
+      <div class="sn-item"><span style="width:20px;text-align:center">🌐</span> Язык</div>
+      <div class="sn-section">Аккаунт</div>
+      <div class="sn-item" onclick="AUTH.logout()"><span style="width:20px;text-align:center">🚪</span> Выйти</div>
+    </div>
+
+    <div class="settings-main">
+
+      <!-- ── ОФОРМЛЕНИЕ ── -->
+      <div id="st-appearance">
+        <div class="settings-title">Оформление сайта</div>
+        <div class="settings-sub">Настрой внешний вид портфолио</div>
+
+        <div class="settings-card">
+          <div class="settings-card-header">Скругление</div>
+          <div class="settings-card-body">
+            <div class="round-options">
+              <div class="rp" onclick="applySetting('roundness','sharp')">
+                <div class="rp-icon sharp"></div><div class="rp-label">Острые</div>
+              </div>
+              <div class="rp" onclick="applySetting('roundness','soft')">
+                <div class="rp-icon soft"></div><div class="rp-label">Мягкие</div>
+              </div>
+              <div class="rp" onclick="applySetting('roundness','full')">
+                <div class="rp-icon full"></div><div class="rp-label">Круглые</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card-header">Дополнительно</div>
+          <div class="settings-card-body">
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="toggle-label">Показывать целевой вуз</div><div class="toggle-desc">Отображать вуз на карточке публично</div></div>
+              <div class="toggle"><div class="toggle-thumb"></div></div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="toggle-label">Анимации</div><div class="toggle-desc">Плавные переходы между страницами</div></div>
+              <div class="toggle"><div class="toggle-thumb"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-footer">
+          <button class="btn-sm btn-ghost" onclick="resetSettings()">Сбросить</button>
+          <button class="btn-sm btn-solid" onclick="saveSettings()">Сохранить</button>
+        </div>
+      </div>
+
+      <!-- ── ПРОФИЛЬ ── -->
+      <div id="st-profile" style="display:none">
+        <div class="settings-title">Мой профиль</div>
+        <div class="settings-sub">Информация отображается на странице профиля</div>
+        <div id="st-profile-form"></div>
+      </div>
+
+    </div>
+  </div>
+</div>

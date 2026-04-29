@@ -1,0 +1,113 @@
+<div id="page-admin" class="page">
+<div class="teacher-layout">
+  <div class="dash-nav">
+    <div class="dash-nav-section">Администратор</div>
+    <div class="dash-nav-item on" data-stab="at-users"    onclick="setAdminTab(this,'at-users')">   <span class="dash-nav-icon">👥</span>Пользователи</div>
+    <div class="dash-nav-item"    data-stab="at-content"  onclick="setAdminTab(this,'at-content')"> <span class="dash-nav-icon">📁</span>Контент</div>
+    <div class="dash-nav-item"    data-stab="at-stats"    onclick="setAdminTab(this,'at-stats')">   <span class="dash-nav-icon">📊</span>Статистика</div>
+    <div class="dash-nav-item"    data-stab="at-system"   onclick="setAdminTab(this,'at-system')">  <span class="dash-nav-icon">⚙️</span>Система</div>
+    <div class="dash-nav-section" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border)"></div>
+    <div class="dash-nav-item" onclick="window.location.hash='#home'"><span class="dash-nav-icon">🏠</span>На главную</div>
+    <div class="dash-nav-item" onclick="AUTH.logout()"><span class="dash-nav-icon">🚪</span>Выйти</div>
+  </div>
+
+  <div class="teacher-main">
+
+    <!-- ПОЛЬЗОВАТЕЛИ -->
+    <div id="at-users">
+      <div class="teacher-tab-header">
+        <div>
+          <div class="teacher-tab-title">Пользователи</div>
+          <div class="teacher-tab-sub" id="at-users-sub"></div>
+        </div>
+        <button class="btn-sm btn-solid" onclick="adminShowCreateUser()">+ Создать пользователя</button>
+      </div>
+
+      <div id="at-create-user-form" class="settings-card" style="display:none;margin-bottom:16px">
+        <div class="settings-card-header">Новый пользователь</div>
+        <div class="settings-card-body" style="display:flex;flex-direction:column;gap:12px">
+          <div class="field-row" style="margin:0">
+            <div class="field" style="margin:0"><label>Имя</label><input id="cu-name" type="text" placeholder="Иван Петров"></div>
+            <div class="field" style="margin:0"><label>Email</label><input id="cu-email" type="email" placeholder="user@school.kz"></div>
+          </div>
+          <div class="field-row" style="margin:0">
+            <div class="field" style="margin:0"><label>Пароль</label><input id="cu-pass" type="password" placeholder="Минимум 6 символов"></div>
+            <div class="field" style="margin:0"><label>Роль</label>
+              <select id="cu-role">
+                <option value="user">👤 Ученик</option>
+                <option value="teacher">📋 Учитель</option>
+                <option value="admin">🛡️ Администратор</option>
+              </select>
+            </div>
+          </div>
+          <div id="cu-error" class="auth-error" style="display:none"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sm btn-solid" onclick="adminCreateUser()">Создать</button>
+            <button class="btn-sm btn-ghost" onclick="adminHideCreateUser()">Отмена</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-card-header" style="display:flex;align-items:center;justify-content:space-between">
+          <span>Все пользователи</span>
+          <input id="at-user-search" type="text" placeholder="Поиск..." oninput="adminFilterUsers()" style="padding:5px 10px;border:1px solid var(--line2);border-radius:var(--radius);font-size:13px;background:var(--white);color:var(--ink);width:200px">
+        </div>
+        <div class="settings-card-body" style="padding:0">
+          <div id="at-users-table"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- КОНТЕНТ -->
+    <div id="at-content" style="display:none">
+      <div class="teacher-tab-header">
+        <div>
+          <div class="teacher-tab-title">Управление контентом</div>
+          <div class="teacher-tab-sub">Все работы на платформе</div>
+        </div>
+      </div>
+      <div class="settings-card">
+        <div class="settings-card-header" style="display:flex;align-items:center;justify-content:space-between">
+          <span>Все работы</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="at-content-filter" onchange="renderAdminContent()" style="padding:5px 10px;border:1px solid var(--line2);border-radius:var(--radius);font-size:13px;background:var(--white);color:var(--ink)">
+              <option value="all">Все</option>
+              <option value="published">Опубликованные</option>
+              <option value="pending">На проверке</option>
+              <option value="rejected">Отклонённые</option>
+              <option value="draft">Черновики</option>
+            </select>
+          </div>
+        </div>
+        <div class="settings-card-body" style="padding:0">
+          <div id="at-content-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- СТАТИСТИКА -->
+    <div id="at-stats" style="display:none">
+      <div class="teacher-tab-header">
+        <div>
+          <div class="teacher-tab-title">Статистика платформы</div>
+          <div class="teacher-tab-sub">Полная аналитика</div>
+        </div>
+      </div>
+      <div id="at-stats-content"></div>
+    </div>
+
+    <!-- СИСТЕМА -->
+    <div id="at-system" style="display:none">
+      <div class="teacher-tab-header">
+        <div>
+          <div class="teacher-tab-title">Системные настройки</div>
+          <div class="teacher-tab-sub">Управление данными платформы</div>
+        </div>
+      </div>
+      <div id="at-system-content"></div>
+    </div>
+
+  </div>
+</div>
+</div>

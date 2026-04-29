@@ -1,0 +1,95 @@
+<div id="page-teacher" class="page">
+  <div class="teacher-layout">
+
+    <div class="dash-nav">
+      <div class="dash-nav-section">Панель учителя</div>
+      <div class="dash-nav-item on" data-stab="tt-pending" onclick="setTeacherTab(this,'tt-pending')">
+        <span class="dash-nav-icon">📋</span>На проверке <span id="tt-badge-pending" class="nav-badge"></span>
+      </div>
+      <div class="dash-nav-item" data-stab="tt-approved" onclick="setTeacherTab(this,'tt-approved')">
+        <span class="dash-nav-icon">✅</span>Одобренные
+      </div>
+      <div class="dash-nav-item" data-stab="tt-rejected" onclick="setTeacherTab(this,'tt-rejected')">
+        <span class="dash-nav-icon">❌</span>Отклонённые
+      </div>
+      <div class="dash-nav-section">Управление</div>
+      <div class="dash-nav-item" data-stab="tt-students" onclick="setTeacherTab(this,'tt-students')">
+        <span class="dash-nav-icon">👥</span>Ученики
+      </div>
+      <div class="dash-nav-item" data-stab="tt-stats" onclick="setTeacherTab(this,'tt-stats')">
+        <span class="dash-nav-icon">📊</span>Статистика
+      </div>
+      <div class="dash-nav-item" data-stab="tt-verify" onclick="setTeacherTab(this,'tt-verify')">
+        <span class="dash-nav-icon">🛡</span>Верификация <span id="tt-badge-verify" class="nav-badge"></span>
+      </div>
+      <div class="dash-nav-section" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border)"></div>
+      <div class="dash-nav-item" onclick="window.location.hash='#home'">
+        <span class="dash-nav-icon">🏠</span>На главную
+      </div>
+    </div>
+
+    <div class="teacher-main">
+      <div id="tt-pending">
+        <div class="teacher-tab-header">
+          <div>
+            <div class="teacher-tab-title">На проверке</div>
+            <div class="teacher-tab-sub" id="tt-pending-sub">Загрузка...</div>
+          </div>
+          <div id="tt-pending-badges" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        </div>
+        <div id="tt-pending-list"></div>
+      </div>
+
+      <div id="tt-approved" style="display:none">
+        <div class="teacher-tab-header">
+          <div>
+            <div class="teacher-tab-title">Одобренные работы</div>
+            <div class="teacher-tab-sub" id="tt-approved-sub"></div>
+          </div>
+        </div>
+        <div id="tt-approved-list"></div>
+      </div>
+
+      <div id="tt-rejected" style="display:none">
+        <div class="teacher-tab-header">
+          <div>
+            <div class="teacher-tab-title">Отклонённые работы</div>
+            <div class="teacher-tab-sub" id="tt-rejected-sub"></div>
+          </div>
+        </div>
+        <div id="tt-rejected-list"></div>
+      </div>
+
+      <div id="tt-students" style="display:none">
+        <div class="teacher-tab-header">
+          <div>
+            <div class="teacher-tab-title">Ученики</div>
+            <div class="teacher-tab-sub" id="tt-students-sub"></div>
+          </div>
+        </div>
+        <div id="tt-students-list"></div>
+      </div>
+
+      <div id="tt-stats" style="display:none">
+        <div class="teacher-tab-header">
+          <div>
+            <div class="teacher-tab-title">Статистика</div>
+            <div class="teacher-tab-sub">Общие данные по работам и ученикам</div>
+          </div>
+        </div>
+        <div id="tt-stats-content"></div>
+      </div>
+
+      <div id="tt-verify" style="display:none">
+        <div class="teacher-tab-header">
+          <div>
+            <div class="teacher-tab-title">Верификация</div>
+            <div class="teacher-tab-sub">Достижения и навыки учеников на подтверждение</div>
+          </div>
+        </div>
+        <div id="tt-verify-list"></div>
+      </div>
+    </div>
+
+  </div>
+</div>

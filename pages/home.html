@@ -1,0 +1,31 @@
+<div id="page-home" class="page">
+<div class="hero">
+  <div class="hero-label">Школьное портфолио</div>
+  <h1>Покажи, на что<br>ты способен</h1>
+  <p>Платформа для публикации проектов, эссе и достижений. Всё, что нужно приёмной комиссии — в одном месте.</p>
+  <div class="hero-btns">
+    <button class="btn-lg btn-solid" onclick="window.location.hash='#upload'">Загрузить работу</button>
+    <button class="btn-lg btn-ghost" onclick="document.getElementById('works-section').scrollIntoView({behavior:'smooth'})">Смотреть работы</button>
+  </div>
+  <div class="hero-stats" id="hero-stats"></div>
+</div>
+
+<div class="toolbar">
+  <div class="chips">
+    <button class="chip on"  onclick="setChip(this,'all')">Все</button>
+    <button class="chip" onclick="setChip(this,'science')">Наука</button>
+    <button class="chip" onclick="setChip(this,'tech')">Технологии</button>
+    <button class="chip" onclick="setChip(this,'art')">Искусство</button>
+    <button class="chip" onclick="setChip(this,'essay')">Эссе</button>
+    <button class="chip" onclick="setChip(this,'social')">Соцпроекты</button>
+    <button class="chip" onclick="setChip(this,'achievement')">Достижения</button>
+  </div>
+</div>
+
+<div class="two-col" id="works-section">
+  <div class="sidebar" id="home-sidebar"></div>
+  <div class="cards-area">
+    <div class="card-grid" id="works-grid"></div>
+  </div>
+</div>
+</div>

@@ -1,0 +1,73 @@
+<div id="page-dashboard" class="page">
+<div class="dash-layout">
+  <div class="dash-nav">
+    <div class="dash-nav-section">Главное</div>
+    <div class="dash-nav-item on"    data-tab="dash-overview"><span class="dash-nav-icon">🏠</span>Обзор</div>
+    <div class="dash-nav-item"       onclick="window.location.hash='#profile'"><span class="dash-nav-icon">👤</span>Мой профиль</div>
+    <div class="dash-nav-section">Портфолио</div>
+    <div class="dash-nav-item"       data-tab="dash-works"><span class="dash-nav-icon">📁</span>Мои работы</div>
+    <div class="dash-nav-item"       data-tab="dash-drafts"><span class="dash-nav-icon">📝</span>Черновики</div>
+    <div class="dash-nav-item"       data-tab="dash-achieve"><span class="dash-nav-icon">🏅</span>Достижения</div>
+    <div class="dash-nav-item"       data-tab="dash-docs"><span class="dash-nav-icon">📄</span>Документы</div>
+    <div class="dash-nav-section">Действия</div>
+    <div class="dash-nav-item"       onclick="window.location.hash='#upload'"><span class="dash-nav-icon">➕</span>Загрузить работу</div>
+    <div class="dash-nav-section">Система</div>
+    <div class="dash-nav-item"       onclick="window.location.hash='#settings'"><span class="dash-nav-icon">⚙️</span>Настройки</div>
+    <div class="dash-nav-item"       onclick="AUTH.logout()"><span class="dash-nav-icon">🚪</span>Выйти</div>
+  </div>
+
+  <div class="dash-main">
+    <!-- OVERVIEW -->
+    <div id="dash-overview">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title" id="dash-greeting"></div>
+          <div style="font-size:13px;color:var(--ink2);margin-top:2px" id="dash-date"></div>
+        </div>
+        <button class="btn-sm btn-solid" onclick="window.location.hash='#upload'">+ Новая работа</button>
+      </div>
+      <div class="metrics" id="dash-metrics"></div>
+      <div class="drafts-section">
+        <div class="drafts-title">Последние работы</div>
+        <div class="draft-list" id="dash-recent"></div>
+      </div>
+    </div>
+
+    <!-- WORKS -->
+    <div id="dash-works" style="display:none">
+      <div class="dash-header">
+        <div class="dash-title">Опубликованные работы</div>
+        <button class="btn-sm btn-solid" onclick="window.location.hash='#upload'">+ Добавить</button>
+      </div>
+      <div class="draft-list" id="dash-works-list"></div>
+    </div>
+
+    <!-- DRAFTS -->
+    <div id="dash-drafts" style="display:none">
+      <div class="dash-header">
+        <div class="dash-title">Черновики и на проверке</div>
+        <button class="btn-sm btn-solid" onclick="window.location.hash='#upload'">+ Добавить</button>
+      </div>
+      <div class="draft-list" id="dash-drafts-list"></div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div id="dash-achieve" style="display:none">
+      <div class="dash-header">
+        <div class="dash-title">Достижения</div>
+        <button class="btn-sm btn-solid" onclick="addAchievement()">+ Добавить</button>
+      </div>
+      <div id="dash-achieve-list"></div>
+    </div>
+
+    <!-- DOCUMENTS -->
+    <div id="dash-docs" style="display:none">
+      <div class="dash-header">
+        <div class="dash-title">Документы</div>
+        <button class="btn-sm btn-solid" onclick="window.location.hash='#upload'">+ Загрузить</button>
+      </div>
+      <div class="draft-list" id="dash-docs-list"></div>
+    </div>
+  </div>
+</div>
+</div>

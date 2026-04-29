@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folio.me - Портфолио</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Ubuntu:wght@400;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Принудительное удаление подчёркиваний — обходит кеш браузера */
+        a, a:hover, a:visited, a:active, a:focus {
+            text-decoration: none !important;
+            color: inherit;
+        }
+        /* Центрирование навигации через абсолютное позиционирование */
+        .topnav {
+            display: flex !important;
+            align-items: center;
+            justify-content: space-between;
+            position: relative !important;
+        }
+        .nav-tabs {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+        }
+        /* Центрирование текста во всех кнопках */
+        button, .btn-sm, .btn-lg, .btn-xs, .btn-back,
+        input[type="button"], input[type="submit"] {
+            text-align: center !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="logo">Folio.<b>me</b></div>
+
+  <div class="nav-tabs" id="main-nav-tabs">
+    <a href="#home"      class="ntab">Портфолио</a>
+    <a href="#profile"   class="ntab">Профиль</a>
+    <a href="#dashboard" class="ntab">Кабинет</a>
+    <a href="#teacher"   class="ntab" id="nav-teacher">Учителя</a>
+    <a href="#admin"     class="ntab" id="nav-admin" style="display:none">Администратор</a>
+    <a href="#settings"  class="ntab">Настройки</a>
+  </div>
+
+  <div class="nav-right" id="nav-right"></div>
+</nav>
+
+<main id="content-area"></main>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

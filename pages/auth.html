@@ -1,0 +1,56 @@
+<div id="page-auth" class="page">
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">Folio.<b>me</b></div>
+    <div class="auth-sub">Школьная платформа портфолио</div>
+
+    <div class="auth-tabs">
+      <div class="auth-tab on" onclick="switchAuthTab('login',this)">Войти</div>
+      <div class="auth-tab" onclick="switchAuthTab('register',this)">Регистрация</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="auth-login">
+      <div class="field">
+        <label>Email</label>
+        <input id="login-email" type="email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div id="login-error" class="auth-error" style="display:none"></div>
+      <button class="btn-lg btn-solid auth-btn" onclick="doLogin()">Войти →</button>
+      <div class="auth-hint">
+        <b>Demo аккаунты:</b><br>
+        👤 Пользователь: <code>user@folio.me</code> / <code>user123</code><br>
+        🛡️ Администратор: <code>admin@folio.me</code> / <code>admin123</code>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="auth-register" style="display:none">
+      <div class="field">
+        <label>Имя и фамилия</label>
+        <input id="reg-name" type="text" placeholder="Алибек Сатов">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="reg-email" type="email" placeholder="your@email.com">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Пароль</label>
+          <input id="reg-pass" type="password" placeholder="Минимум 6 символов">
+        </div>
+        <div class="field">
+          <label>Повтори пароль</label>
+          <input id="reg-pass2" type="password" placeholder="••••••••">
+        </div>
+      </div>
+      <div id="reg-error" class="auth-error" style="display:none"></div>
+      <button class="btn-lg btn-solid auth-btn" onclick="doRegister()">Создать аккаунт →</button>
+    </div>
+  </div>
+</div>
+</div>

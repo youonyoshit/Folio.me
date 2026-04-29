@@ -1,0 +1,99 @@
+<div id="page-upload" class="page">
+  <div class="upload-page">
+    <div class="page-title">Загрузить работу</div>
+    <div class="page-sub">Заполни форму — мы отправим на проверку учителю</div>
+
+    <div class="upload-steps-bar">
+      <div class="us on"><div class="us-circle">1</div><div class="us-label">Категория</div></div>
+      <div class="us"><div class="us-circle">2</div><div class="us-label">Файлы</div></div>
+      <div class="us"><div class="us-circle">3</div><div class="us-label">Описание</div></div>
+      <div class="us"><div class="us-circle">4</div><div class="us-label">Публикация</div></div>
+    </div>
+
+    <!-- SUCCESS STATE (hidden by default) -->
+    <div id="upload-success" style="display:none" class="form-card" style="text-align:center;padding:60px">
+      <div style="font-size:48px;margin-bottom:16px">✅</div>
+      <div style="font-size:22px;font-weight:700;margin-bottom:8px">Работа отправлена!</div>
+      <div style="font-size:14px;color:var(--ink2);margin-bottom:28px">Учитель проверит её в ближайшее время. Статус можно отследить в кабинете.</div>
+      <button class="btn-sm btn-solid" onclick="window.location.hash='#dashboard'">Перейти в кабинет</button>
+    </div>
+
+    <!-- FORM (shown by default) -->
+    <div id="upload-form">
+      <div class="form-card">
+        <div class="form-section-title">Выбери категорию</div>
+        <div class="cat-grid">
+          <div class="cat-opt on" onclick="setCat(this)" data-cat="tech"><div class="cat-opt-icon">💻</div><div class="cat-opt-name">Технологии</div></div>
+          <div class="cat-opt" onclick="setCat(this)" data-cat="science"><div class="cat-opt-icon">🔬</div><div class="cat-opt-name">Наука</div></div>
+          <div class="cat-opt" onclick="setCat(this)" data-cat="art"><div class="cat-opt-icon">🎨</div><div class="cat-opt-name">Искусство</div></div>
+          <div class="cat-opt" onclick="setCat(this)" data-cat="essay"><div class="cat-opt-icon">✍️</div><div class="cat-opt-name">Эссе</div></div>
+          <div class="cat-opt" onclick="setCat(this)" data-cat="social"><div class="cat-opt-icon">🤝</div><div class="cat-opt-name">Соцпроект</div></div>
+          <div class="cat-opt" onclick="setCat(this)" data-cat="achievement"><div class="cat-opt-icon">🏅</div><div class="cat-opt-name">Достижение</div></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-section-title">Загрузи файлы <span style="color:var(--ink3);font-weight:400">(необязательно)</span></div>
+        <div class="drop-zone" id="dropZone"
+          ondragover="handleDrag(event,true)"
+          ondragleave="handleDrag(event,false)"
+          ondrop="handleDrop(event)"
+          onclick="document.getElementById('fileInput').click()">
+          <div class="drop-icon">📂</div>
+          <div class="drop-title">Перетащи файлы сюда</div>
+          <div class="drop-sub">или нажми, чтобы выбрать</div>
+          <div class="drop-types">PDF, DOCX, PPTX, JPG, PNG, ZIP · до 50 МБ</div>
+        </div>
+        <input type="file" id="fileInput" style="display:none" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.gif,.webp,.zip,.txt" onchange="addFiles(this.files)">
+        <div class="file-list" id="fileList"></div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-section-title">Описание работы</div>
+        <div class="field">
+          <label>Название работы <span style="color:var(--danger)">*</span></label>
+          <input id="work-title" type="text" placeholder="Например: Мобильное приложение для пожилых людей">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Год</label>
+            <select id="work-year">
+              <option>2024–25</option><option>2023–24</option><option>2022–23</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Целевой вуз</label>
+            <input id="work-uni" type="text" placeholder="MIT, КБТУ, NU...">
+          </div>
+        </div>
+        <div class="field">
+          <label>Краткое описание <span style="color:var(--danger)">*</span></label>
+          <textarea id="work-desc" rows="3" placeholder="Опиши работу в 2–3 предложениях. Что ты сделал? Каких результатов достиг?"></textarea>
+        </div>
+        <div class="field">
+          <label>Полное описание <span style="color:var(--ink3);font-weight:400">(необязательно)</span></label>
+          <textarea id="work-content" rows="8" placeholder="Подробно расскажи о своей работе: идея, процесс, результаты, выводы..."></textarea>
+        </div>
+        <div class="field">
+          <label>Разделы портфолио</label>
+          <div class="section-checklist">
+            <div class="schk on" onclick="toggleSchk(this)" data-section="works">📁 Проекты и работы</div>
+            <div class="schk" onclick="toggleSchk(this)" data-section="achievements">🏅 Достижения</div>
+            <div class="schk" onclick="toggleSchk(this)" data-section="essays">✍️ Эссе</div>
+            <div class="schk" onclick="toggleSchk(this)" data-section="documents">📄 Документы</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="upload-error" style="display:none" class="auth-error"></div>
+
+      <div class="form-actions">
+        <button class="btn-back" onclick="window.location.hash='#dashboard'">← Назад</button>
+        <div style="display:flex;gap:10px">
+          <button class="btn-sm btn-ghost" onclick="saveDraft()">Сохранить черновик</button>
+          <button class="btn-sm btn-solid" onclick="submitWork()">Отправить на проверку →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
